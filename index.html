@@ -36,7 +36,7 @@ nav{position:fixed;top:0;width:100%;z-index:100;padding:0 32px;height:64px;displ
 .nav-cta{background:var(--grad);padding:10px 20px;border-radius:10px;font-weight:700;font-size:.82rem;border:none;color:#fff;cursor:pointer;transition:all .3s;white-space:nowrap;margin-left:8px}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(124,58,237,.4)}
 
-.hero{min-height:100vh;display:flex;align-items:center;padding:100px 40px 60px;position:relative;overflow:hidden}
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 40px 60px;position:relative;overflow:hidden;max-width:100%}
 .hero-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;position:relative;z-index:2}
 .hero-left{max-width:600px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);padding:6px 16px;border-radius:50px;font-size:.75rem;font-weight:700;margin-bottom:24px;letter-spacing:.5px;color:#a78bfa}
@@ -85,8 +85,8 @@ h1 .grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-c
 .feat-tag-brand{background:rgba(124,58,237,.1);color:#a78bfa}
 .feat-tag-athlete{background:rgba(249,115,22,.1);color:#fb923c}
 
-section{padding:40px 40px;position:relative;z-index:2}
-.container{max-width:1200px;margin:0 auto}
+section{padding:40px 40px;position:relative;z-index:2;max-width:1280px;margin:0 auto}
+.container{max-width:1200px;margin:0 auto;width:100%}
 .section-header{margin-bottom:28px}
 .section-tag{font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;display:inline-block}
 h2{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;margin-bottom:12px}
@@ -160,7 +160,7 @@ h2{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line
 .how-step h3{font-weight:800;font-size:.95rem;margin-bottom:6px;letter-spacing:-.3px}
 .how-step p{opacity:.3;font-size:.78rem;line-height:1.7}
 
-.cta{background:linear-gradient(180deg,var(--dark),#08080e);text-align:center}
+.cta{background:linear-gradient(180deg,var(--dark),#08080e);text-align:center;max-width:100%}
 .cta-box{max-width:720px;margin:0 auto;padding:64px 40px;border-radius:24px;position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--border)}
 .cta-box::before{content:'';position:absolute;inset:-1px;border-radius:25px;background:var(--grad);z-index:-1;opacity:.06}
 .cta-box h2{margin-bottom:10px}
@@ -169,7 +169,7 @@ h2{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line
 .cta-sub{margin-top:20px;font-size:.72rem;opacity:.2}
 
 .founder{background:#08080e}
-.founder-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:760px}
+.founder-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:760px;margin:0 auto}
 .founder-avatar{width:88px;height:88px;border-radius:18px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;margin-bottom:20px}
 .founder-info h3{font-weight:900;font-size:1.3rem;letter-spacing:-.5px;margin-bottom:6px}
 .founder-info .founder-title{font-size:.82rem;opacity:.35;margin-bottom:20px}
