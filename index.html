@@ -10,7 +10,6 @@
 :root{
 --dark:#050508;--purple:#7c3aed;--orange:#f97316;--pink:#ec4899;
 --grad:linear-gradient(135deg,#7c3aed,#ec4899,#f97316);
---grad2:linear-gradient(135deg,#6d28d9,#7c3aed);
 --glass:rgba(255,255,255,0.04);
 --border:rgba(255,255,255,0.06);
 }
@@ -18,239 +17,202 @@ body{font-family:'Inter',sans-serif;background:var(--dark);color:#fff;overflow-x
 a{text-decoration:none;color:inherit}
 ::selection{background:rgba(124,58,237,.4)}
 
-/* ANIMATED GRADIENT BG */
 .hero-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
 .hero-bg .orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.12;animation:orbFloat 20s ease-in-out infinite}
-.orb-1{width:700px;height:700px;background:#7c3aed;top:-200px;left:-200px;animation-delay:0s}
+.orb-1{width:700px;height:700px;background:#7c3aed;top:-200px;left:-200px}
 .orb-2{width:500px;height:500px;background:#f97316;bottom:-150px;right:-150px;animation-delay:-7s}
 .orb-3{width:400px;height:400px;background:#ec4899;top:40%;left:50%;animation-delay:-14s}
 @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-40px) scale(1.1)}50%{transform:translate(-30px,60px) scale(.9)}75%{transform:translate(40px,30px) scale(1.05)}}
 
-/* GRID OVERLAY */
 .grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;
 background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
 background-size:60px 60px;opacity:.5}
 
-/* NAV */
-nav{position:fixed;top:0;width:100%;z-index:100;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(24px) saturate(1.4);background:rgba(5,5,8,0.7);border-bottom:1px solid var(--border);transition:all .3s}
-.logo{font-size:1.4rem;font-weight:900;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
-.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:0 32px;height:64px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(24px) saturate(1.4);background:rgba(5,5,8,0.7);border-bottom:1px solid var(--border)}
+.logo{font-size:1.4rem;font-weight:900;letter-spacing:-1.5px;margin-right:auto}
 .logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:8px;align-items:center}
-.nav-link{font-size:.85rem;font-weight:500;opacity:.5;transition:.3s;padding:8px 16px;border-radius:8px}
+.nav-link{font-size:.85rem;font-weight:500;opacity:.5;transition:.3s;padding:8px 14px;border-radius:8px;color:#fff;text-decoration:none}
 .nav-link:hover{opacity:1;background:rgba(255,255,255,.05)}
-.nav-cta{background:var(--grad);padding:10px 24px;border-radius:10px;font-weight:700;font-size:.85rem;opacity:1!important;transition:all .3s;border:none;color:#fff;cursor:pointer}
+.nav-cta{background:var(--grad);padding:10px 20px;border-radius:10px;font-weight:700;font-size:.82rem;border:none;color:#fff;cursor:pointer;transition:all .3s;white-space:nowrap;margin-left:8px}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(124,58,237,.4)}
 
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 40px 80px;position:relative;overflow:hidden}
-.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
-.hero-left{max-width:560px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);padding:6px 16px;border-radius:50px;font-size:.75rem;font-weight:700;margin-bottom:28px;letter-spacing:.5px;color:#a78bfa}
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 40px 60px;position:relative;overflow:hidden}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;position:relative;z-index:2}
+.hero-left{max-width:600px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);padding:6px 16px;border-radius:50px;font-size:.75rem;font-weight:700;margin-bottom:24px;letter-spacing:.5px;color:#a78bfa}
 .badge .dot{width:6px;height:6px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-h1{font-size:clamp(2.6rem,4.5vw,4.2rem);font-weight:900;line-height:1.05;letter-spacing:-2.5px;margin-bottom:20px}
+h1{font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:18px}
 h1 .grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero-sub{font-size:1.1rem;opacity:.45;line-height:1.8;margin-bottom:40px;max-width:460px}
+.hero-sub{font-size:1.05rem;opacity:.4;line-height:1.8;margin-bottom:36px;max-width:440px}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:16px 32px;border-radius:14px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:10px;position:relative;overflow:hidden}
+.btn{padding:14px 28px;border-radius:12px;font-weight:700;font-size:.9rem;border:none;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
 .btn-brand{background:var(--grad);color:#fff;box-shadow:0 4px 30px rgba(124,58,237,.25)}
 .btn-brand:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,58,237,.4)}
 .btn-athlete{background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.1)}
 .btn-athlete:hover{border-color:var(--orange);background:rgba(249,115,22,.05);transform:translateY(-2px)}
-.btn-arrow{transition:transform .3s;font-size:1.1rem}
-.btn:hover .btn-arrow{transform:translateX(3px)}
-.hero-trust{margin-top:48px;display:flex;align-items:center;gap:16px}
-.hero-trust-text{font-size:.8rem;opacity:.3;font-weight:500}
+.hero-trust{margin-top:40px;display:flex;align-items:center;gap:14px}
+.hero-trust-text{font-size:.78rem;opacity:.3;font-weight:500}
 .trust-avatars{display:flex}
-.trust-avatar{width:32px;height:32px;border-radius:50%;border:2px solid var(--dark);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff}
+.trust-avatar{width:30px;height:30px;border-radius:50%;border:2px solid var(--dark);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700}
+.hero-collab{margin-top:16px;font-size:.82rem;opacity:.35;font-weight:500}
+.hero-collab strong{opacity:1;color:#a78bfa;font-weight:700}
 
-/* HERO RIGHT - FEATURED ATHLETE CARD */
-.hero-right{display:flex;justify-content:center}
-.featured-card{width:380px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:24px;padding:32px;position:relative;overflow:hidden;backdrop-filter:blur(20px)}
-.featured-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
-.featured-card::after{content:'';position:absolute;top:-50%;right:-50%;width:200px;height:200px;background:radial-gradient(circle,rgba(124,58,237,.08),transparent 70%);pointer-events:none}
-.fc-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-.fc-avatar{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#6d28d9,#9333ea);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;flex-shrink:0;position:relative}
-.fc-verified{position:absolute;bottom:-4px;right:-4px;width:20px;height:20px;background:#3b82f6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;border:2px solid var(--dark)}
-.fc-info h3{font-weight:800;font-size:1.1rem;letter-spacing:-.5px}
-.fc-info p{font-size:.8rem;opacity:.4;margin-top:2px}
-.fc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
-.fc-stat{background:rgba(255,255,255,.03);border-radius:12px;padding:14px 12px;text-align:center}
-.fc-stat-num{font-size:1.1rem;font-weight:800;letter-spacing:-.5px}
-.fc-stat-num.purple{color:#a78bfa}
-.fc-stat-num.pink{color:#f472b6}
-.fc-stat-num.orange{color:#fb923c}
-.fc-stat-label{font-size:.65rem;opacity:.35;margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.fc-platforms{display:flex;flex-direction:column;gap:8px}
-.fc-platform{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.03);border-radius:10px;font-size:.8rem}
-.fc-platform-left{display:flex;align-items:center;gap:8px;font-weight:600}
-.fc-platform-right{opacity:.5;font-size:.75rem}
-.fc-badge-row{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
-.fc-badge{font-size:.65rem;padding:4px 10px;border-radius:6px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.fc-badge-sport{background:rgba(124,58,237,.12);color:#a78bfa}
-.fc-badge-school{background:rgba(249,115,22,.12);color:#fb923c}
-.fc-badge-nil{background:rgba(34,197,94,.12);color:#4ade80}
-.fc-label{position:absolute;top:16px;right:16px;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a78bfa;opacity:.6}
-
-/* SCROLL INDICATOR */
-.scroll-ind{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.3}
-.scroll-ind span{font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase}
-.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,#fff,transparent);animation:scrollPulse 2s infinite}
+.scroll-ind{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.25}
+.scroll-ind span{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.scroll-line{width:1px;height:32px;background:linear-gradient(to bottom,#fff,transparent);animation:scrollPulse 2s infinite}
 @keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:.8}}
 
-/* STATS BAR */
 .stats-bar{position:relative;z-index:2;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
-.stats-scroll{display:flex;animation:marquee 30s linear infinite;width:max-content}
+.stats-scroll{display:flex;animation:marquee 35s linear infinite;width:max-content}
 .stats-scroll:hover{animation-play-state:paused}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.stat-item{display:flex;align-items:center;gap:12px;padding:20px 48px;white-space:nowrap;border-right:1px solid var(--border)}
-.stat-num{font-size:1.3rem;font-weight:900;letter-spacing:-1px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat-label{font-size:.75rem;opacity:.35;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.stat-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.15)}
+.stat-item{display:flex;align-items:center;gap:12px;padding:18px 48px;white-space:nowrap;border-right:1px solid var(--border)}
+.stat-num{font-size:1.2rem;font-weight:900;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.72rem;opacity:.3;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.stat-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.1)}
 
-/* SECTION STYLING */
-section{padding:120px 40px;position:relative;z-index:2}
+.featured-section{background:linear-gradient(180deg,var(--dark),#08080e)}
+.featured-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.feat-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;transition:all .4s;position:relative;overflow:hidden;color:#fff}
+.feat-card:hover{border-color:rgba(124,58,237,.25);transform:translateY(-3px);box-shadow:0 16px 40px rgba(124,58,237,.06)}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:.4s}
+.feat-card:hover::before{opacity:1}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;margin:0 auto 14px}
+.feat-card h4{font-weight:800;font-size:.95rem;letter-spacing:-.3px;margin-bottom:3px}
+.feat-card .feat-sub{font-size:.72rem;opacity:.3;line-height:1.5}
+.feat-card .feat-tag{display:inline-block;font-size:.58rem;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.5px;margin-top:10px}
+.feat-tag-brand{background:rgba(124,58,237,.1);color:#a78bfa}
+.feat-tag-athlete{background:rgba(249,115,22,.1);color:#fb923c}
+
+section{padding:40px 40px;position:relative;z-index:2}
 .container{max-width:1200px;margin:0 auto}
-.section-header{margin-bottom:64px}
-.section-tag{font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;display:inline-block}
-h2{font-size:clamp(2rem,3.5vw,3.2rem);font-weight:900;letter-spacing:-2px;line-height:1.08;margin-bottom:16px}
-.section-sub{opacity:.35;font-size:1rem;max-width:480px;line-height:1.8}
+.section-header{margin-bottom:28px}
+.section-tag{font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;display:inline-block}
+h2{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;margin-bottom:12px}
+.section-sub{opacity:.3;font-size:.95rem;max-width:460px;line-height:1.7}
 
-/* OUR NETWORK - ACCOUNTS */
-.network{background:linear-gradient(180deg,var(--dark),#0a0a12)}
-.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:48px}
-.network-card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:28px;transition:all .4s;position:relative;overflow:hidden;cursor:pointer;text-decoration:none;color:#fff;display:block}
-.network-card:hover{border-color:rgba(124,58,237,.25);transform:translateY(-4px);box-shadow:0 20px 60px rgba(124,58,237,.08)}
-.network-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:0;transition:.4s}
-.network-card:hover::before{opacity:1}
-.nc-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.nc-avatar{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-.nc-info h3{font-weight:800;font-size:1rem;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
-.nc-info .verified{width:16px;height:16px;background:#3b82f6;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.55rem}
-.nc-handle{font-size:.75rem;opacity:.35;margin-top:1px}
-.nc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.nc-stat{text-align:center;padding:10px 0}
-.nc-stat-num{font-weight:800;font-size:1rem;letter-spacing:-.5px}
-.nc-stat-label{font-size:.65rem;opacity:.3;margin-top:1px}
-.nc-desc{font-size:.8rem;opacity:.35;line-height:1.6}
-.nc-role{display:inline-block;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:6px;margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+.network{background:linear-gradient(180deg,var(--dark),#08080e)}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.network-card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:24px;transition:all .4s;display:block;color:#fff}
+.network-card:hover{border-color:rgba(124,58,237,.2);transform:translateY(-3px);box-shadow:0 16px 50px rgba(124,58,237,.06)}
+.nc-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.nc-avatar{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.nc-info h3{font-weight:800;font-size:.95rem;letter-spacing:-.3px;display:flex;align-items:center;gap:5px}
+.nc-verified{width:14px;height:14px;background:#3b82f6;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.5rem}
+.nc-handle{font-size:.72rem;opacity:.3;margin-top:1px}
+.nc-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.nc-stat{text-align:center;padding:8px 0}
+.nc-stat-num{font-weight:800;font-size:.95rem;letter-spacing:-.3px}
+.nc-stat-label{font-size:.6rem;opacity:.25;margin-top:1px}
+.nc-desc{font-size:.75rem;opacity:.3;line-height:1.6}
+.nc-role{display:inline-block;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:5px;margin-top:10px;text-transform:uppercase;letter-spacing:.5px}
 .role-owned{background:rgba(124,58,237,.1);color:#a78bfa}
 .role-managed{background:rgba(249,115,22,.1);color:#fb923c}
 .role-founder{background:rgba(34,197,94,.1);color:#4ade80}
-.nc-link{font-size:.75rem;opacity:.4;margin-top:8px;display:flex;align-items:center;gap:4px}
-.nc-link:hover{opacity:.8}
 
-/* WHAT WE DO */
-.services{background:#0a0a12}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px;background:var(--border);border-radius:20px;overflow:hidden}
-.service-card{background:var(--dark);padding:48px 36px;transition:all .4s;position:relative}
-.service-card:hover{background:rgba(124,58,237,.03)}
-.service-num{font-size:.7rem;font-weight:700;opacity:.15;margin-bottom:20px;letter-spacing:2px}
-.service-card h3{font-size:1.15rem;font-weight:800;margin-bottom:10px;letter-spacing:-.5px}
-.service-card p{opacity:.35;font-size:.85rem;line-height:1.7}
+.services{background:#08080e}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border-radius:18px;overflow:hidden}
+.service-card{background:var(--dark);padding:40px 28px;transition:all .4s}
+.service-card:hover{background:rgba(124,58,237,.02)}
+.service-num{font-size:.65rem;font-weight:700;opacity:.12;margin-bottom:16px;letter-spacing:2px}
+.service-card h3{font-size:1.05rem;font-weight:800;margin-bottom:8px;letter-spacing:-.3px}
+.service-card p{opacity:.3;font-size:.82rem;line-height:1.7}
 
-/* ROSTER */
-.roster{background:linear-gradient(180deg,#0a0a12,var(--dark))}
-.roster-tabs{display:flex;gap:4px;background:rgba(255,255,255,.03);padding:4px;border-radius:12px;width:fit-content;margin-bottom:40px}
-.roster-tab{padding:10px 24px;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;border:none;background:transparent;color:#fff;transition:.3s;opacity:.4}
+.roster{background:linear-gradient(180deg,#08080e,var(--dark))}
+.roster-tabs{display:flex;gap:4px;background:rgba(255,255,255,.03);padding:3px;border-radius:10px;width:fit-content;margin-bottom:32px}
+.roster-tab{padding:8px 20px;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;border:none;background:transparent;color:#fff;transition:.3s;opacity:.4}
 .roster-tab.active{background:var(--grad);opacity:1}
 .roster-tab:hover:not(.active){opacity:.7}
-.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.roster-card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:28px;transition:all .4s;position:relative;overflow:hidden}
-.roster-card:hover{border-color:rgba(124,58,237,.25);transform:translateY(-4px);box-shadow:0 20px 50px rgba(124,58,237,.06)}
-.rc-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.rc-avatar{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;flex-shrink:0}
-.rc-info h4{font-weight:800;font-size:1rem;letter-spacing:-.3px}
-.rc-info p{font-size:.75rem;opacity:.35;margin-top:2px}
-.rc-stats-row{display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap}
-.rc-mini-stat{font-size:.75rem;opacity:.5}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.roster-card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:24px;transition:all .4s;position:relative;overflow:hidden}
+.roster-card:hover{border-color:rgba(124,58,237,.2);transform:translateY(-3px)}
+.rc-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rc-avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;flex-shrink:0}
+.rc-info h4{font-weight:800;font-size:.95rem;letter-spacing:-.3px}
+.rc-info p{font-size:.72rem;opacity:.3;margin-top:1px}
+.rc-stats-row{display:flex;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.rc-mini-stat{font-size:.72rem;opacity:.45}
 .rc-mini-stat strong{color:#a78bfa;opacity:1}
-.rc-tags{display:flex;gap:6px;flex-wrap:wrap}
-.rc-tag{font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px}
+.rc-tags{display:flex;gap:5px;flex-wrap:wrap}
+.rc-tag{font-size:.58rem;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.5px}
 .tag-brand{background:rgba(124,58,237,.1);color:#a78bfa}
 .tag-athlete{background:rgba(249,115,22,.1);color:#fb923c}
 .tag-featured{background:rgba(236,72,153,.1);color:#f472b6}
-.hidden{display:none!important}
-.rc-link{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;margin-top:10px;color:#a78bfa;opacity:.6;transition:.3s}
+.rc-link{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;margin-top:8px;color:#a78bfa;opacity:.5;transition:.3s}
 .rc-link:hover{opacity:1}
+.brand-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brand-chip{background:var(--glass);border:1px solid var(--border);padding:10px 18px;border-radius:10px;font-weight:600;font-size:.78rem;transition:.3s;white-space:nowrap;position:relative;cursor:default}
+.brand-chip:hover{border-color:rgba(124,58,237,.2);background:rgba(124,58,237,.03)}
+.brand-chip.national{border-color:rgba(249,115,22,.15);color:#fb923c}
+.brand-chip.featured{border-color:rgba(124,58,237,.25);color:#a78bfa}
+.brand-chip .tooltip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);background:rgba(20,20,30,.95);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-size:.72rem;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:all .25s;z-index:10;backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.brand-chip .tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:rgba(20,20,30,.95)}
+.brand-chip:hover .tooltip{opacity:1;transform:translateX(-50%) translateY(0)}
+.tooltip-cat{color:#a78bfa;font-weight:700;font-size:.6rem;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px}
+.hidden{display:none!important}
 
-/* HOW IT WORKS */
 .how{background:var(--dark)}
-.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
-.how-grid::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.2),rgba(249,115,22,.2),transparent)}
-.how-step{text-align:center;padding:0 24px;position:relative}
-.how-num{width:80px;height:80px;border-radius:20px;background:var(--glass);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;margin:0 auto 24px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transition:.4s}
-.how-step:hover .how-num{border-color:rgba(124,58,237,.3)}
-.how-step h3{font-weight:800;font-size:1rem;margin-bottom:8px;letter-spacing:-.3px}
-.how-step p{opacity:.35;font-size:.8rem;line-height:1.7}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.how-grid::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.15),rgba(249,115,22,.15),transparent)}
+.how-step{text-align:center;padding:0 20px}
+.how-num{width:72px;height:72px;border-radius:18px;background:var(--glass);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;margin:0 auto 20px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.how-step h3{font-weight:800;font-size:.95rem;margin-bottom:6px;letter-spacing:-.3px}
+.how-step p{opacity:.3;font-size:.78rem;line-height:1.7}
 
-/* BRANDS SECTION */
-.brands{background:#0a0a12}
-.brand-logos{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-.brand-logo{background:var(--glass);border:1px solid var(--border);padding:16px 28px;border-radius:14px;font-weight:700;font-size:.9rem;transition:.3s;cursor:default}
-.brand-logo:hover{border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.03)}
-.brand-count{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
-
-/* CTA */
-.cta{background:var(--dark);text-align:center}
-.cta-box{max-width:800px;margin:0 auto;padding:80px 48px;border-radius:28px;position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--border)}
-.cta-box::before{content:'';position:absolute;inset:-1px;border-radius:29px;background:var(--grad);z-index:-1;opacity:.08}
-.cta-box::after{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.08),transparent 60%);pointer-events:none}
-.cta-box h2{margin-bottom:12px}
-.cta-box p{opacity:.35;margin-bottom:40px;font-size:1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta{background:linear-gradient(180deg,var(--dark),#08080e);text-align:center}
+.cta-box{max-width:720px;margin:0 auto;padding:64px 40px;border-radius:24px;position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--border)}
+.cta-box::before{content:'';position:absolute;inset:-1px;border-radius:25px;background:var(--grad);z-index:-1;opacity:.06}
+.cta-box h2{margin-bottom:10px}
+.cta-box p{opacity:.3;margin-bottom:32px;font-size:.95rem;max-width:460px;margin-left:auto;margin-right:auto}
 .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.cta-sub{margin-top:24px;font-size:.75rem;opacity:.2}
+.cta-sub{margin-top:20px;font-size:.72rem;opacity:.2}
 
-/* FOUNDER */
-.founder{background:#0a0a12}
-.founder-card{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--glass);border:1px solid var(--border);border-radius:24px;padding:48px;max-width:800px}
-.founder-avatar{width:100px;height:100px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900}
-.founder-info h3{font-weight:900;font-size:1.4rem;letter-spacing:-.5px;margin-bottom:4px}
-.founder-info .founder-title{font-size:.85rem;opacity:.4;margin-bottom:16px}
-.founder-info p{font-size:.9rem;opacity:.4;line-height:1.8;margin-bottom:16px}
-.founder-links{display:flex;gap:12px}
-.founder-link{font-size:.8rem;color:#a78bfa;opacity:.7;transition:.3s}
+.founder{background:#08080e}
+.founder-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:760px}
+.founder-avatar{width:88px;height:88px;border-radius:18px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;margin-bottom:20px}
+.founder-info h3{font-weight:900;font-size:1.3rem;letter-spacing:-.5px;margin-bottom:6px}
+.founder-info .founder-title{font-size:.82rem;opacity:.35;margin-bottom:20px}
+.founder-info p{font-size:.85rem;opacity:.35;line-height:1.8;margin-bottom:14px;max-width:560px}
+.founder-links{display:flex;gap:12px;justify-content:center}
+.founder-link{font-size:.78rem;color:#a78bfa;opacity:.6;transition:.3s}
 .founder-link:hover{opacity:1}
 
-/* FOOTER */
-footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relative;z-index:2}
-.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
-.footer-left .logo{margin-bottom:8px}
-.footer-left p{font-size:.75rem;opacity:.2}
-.footer-links{display:flex;gap:24px}
-.footer-links a{font-size:.8rem;opacity:.3;transition:.3s}
-.footer-links a:hover{opacity:.7}
+footer{padding:32px 40px;border-top:1px solid var(--border);position:relative;z-index:2}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.footer-logo{font-size:1.2rem;font-weight:900;letter-spacing:-1px}
+.footer-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.footer-copy{font-size:.72rem;opacity:.2}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:.78rem;opacity:.25;transition:.3s}
+.footer-links a:hover{opacity:.6}
 
-/* RESPONSIVE */
 @media(max-width:900px){
- .hero-inner{grid-template-columns:1fr;gap:48px;text-align:center}
+ .hero-inner{text-align:center}
  .hero-left{max-width:100%}
  .hero-sub{margin-left:auto;margin-right:auto}
  .hero-btns{justify-content:center}
  .hero-trust{justify-content:center}
- .featured-card{width:100%;max-width:380px;margin:0 auto}
  .services-grid{grid-template-columns:1fr}
- .how-grid{grid-template-columns:repeat(2,1fr);gap:32px}
+ .how-grid{grid-template-columns:repeat(2,1fr);gap:28px}
  .how-grid::before{display:none}
  .founder-card{grid-template-columns:1fr;text-align:center}
- .founder-avatar{margin:0 auto}
+ .founder-avatar{margin:0 auto 20px}
  .founder-links{justify-content:center}
- .footer-inner{flex-direction:column;gap:20px;text-align:center}
+ .footer-inner{flex-direction:column;gap:16px;text-align:center}
+ .footer-left{flex-direction:column;gap:8px}
+ .nav-center{display:none}
 }
 @media(max-width:600px){
  nav{padding:0 20px}
- .nav-link{display:none}
- section{padding:80px 20px}
- .hero{padding:100px 20px 60px}
+ section{padding:56px 20px}
+ .hero{padding:90px 20px 50px}
  .hero-btns{flex-direction:column;align-items:center}
- .btn{width:100%;max-width:320px;justify-content:center}
+ .btn{width:100%;max-width:300px;justify-content:center}
  .how-grid{grid-template-columns:1fr}
- .nc-stats{grid-template-columns:repeat(2,1fr)}
 }
 
-/* ANIMATIONS */
-.fade-up{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .fade-up.visible{opacity:1;transform:translateY(0)}
 </style>
 </head>
@@ -259,20 +221,14 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
 <div class="grid-overlay"></div>
 
 <nav>
- <div class="logo">
-  <div class="logo-mark">GS</div>
-  Garcia<span>Social</span>
- </div>
- <div class="nav-links">
-  <a href="#network" class="nav-link">Our Network</a>
-  <a href="#services" class="nav-link">Services</a>
-  <a href="#roster" class="nav-link">Roster</a>
-  <a href="#how" class="nav-link">Process</a>
-  <a href="#contact" class="nav-cta">Get Started →</a>
- </div>
+ <div class="logo">Garcia<span>Social</span></div>
+ <a href="#network" class="nav-link">Network</a>
+ <a href="#services" class="nav-link">Services</a>
+ <a href="#roster" class="nav-link">Roster</a>
+ <a href="#how" class="nav-link">Process</a>
+ <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started →</button>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
  <div class="hero-bg">
   <div class="orb orb-1"></div>
@@ -285,8 +241,8 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
    <h1>Connecting Brands With College Athletes <span class="grad">Through NIL</span></h1>
    <p class="hero-sub">We help local and national brands grow using creator-led NIL campaigns powered by student athletes.</p>
    <div class="hero-btns">
-    <button class="btn btn-brand" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Brands: Get Athletes <span class="btn-arrow">→</span></button>
-    <button class="btn btn-athlete" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Athletes: Get Paid <span class="btn-arrow">→</span></button>
+    <button class="btn btn-brand" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Brands: Get Athletes →</button>
+    <button class="btn btn-athlete" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Athletes: Get Paid →</button>
    </div>
    <div class="hero-trust">
     <div class="trust-avatars">
@@ -295,131 +251,129 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
      <div class="trust-avatar" style="background:#ec4899">ER</div>
      <div class="trust-avatar" style="background:#22c55e">+</div>
     </div>
-    <div class="hero-trust-text">Trusted by 30+ brands in Louisiana & beyond</div>
+    <div class="hero-trust-text">Trusted by 30+ brands in Louisiana</div>
    </div>
-  </div>
-  <div class="hero-right">
-   <div class="featured-card">
-    <div class="fc-label">Featured Athlete</div>
-    <div class="fc-header">
-     <div class="fc-avatar">SK<div class="fc-verified">✓</div></div>
-     <div class="fc-info">
-      <h3>Sophine Kevorkian</h3>
-      <p>LSU Soccer · La Jolla, CA</p>
-     </div>
-    </div>
-    <div class="fc-stats">
-     <div class="fc-stat"><div class="fc-stat-num purple">16.1K</div><div class="fc-stat-label">IG Followers</div></div>
-     <div class="fc-stat"><div class="fc-stat-num pink">12.8K</div><div class="fc-stat-label">TikTok</div></div>
-     <div class="fc-stat"><div class="fc-stat-num orange">469K</div><div class="fc-stat-label">TT Likes</div></div>
-    </div>
-    <div class="fc-platforms">
-     <a href="https://www.instagram.com/sophinekevorkian/" target="_blank" class="fc-platform">
-      <div class="fc-platform-left">📸 Instagram</div>
-      <div class="fc-platform-right">@sophinekevorkian →</div>
-     </a>
-     <a href="https://www.tiktok.com/@blonde.energyy" target="_blank" class="fc-platform">
-      <div class="fc-platform-left">🎵 TikTok</div>
-      <div class="fc-platform-right">@blonde.energyy →</div>
-     </a>
-    </div>
-    <div class="fc-badge-row">
-     <div class="fc-badge fc-badge-sport">⚽ Soccer</div>
-     <div class="fc-badge fc-badge-school">🐯 LSU</div>
-     <div class="fc-badge fc-badge-nil">✓ NIL Ready</div>
-    </div>
-   </div>
+   <div class="hero-collab">Worked with <strong>iShowSpeed</strong> and <strong>Nick Nayersina</strong></div>
   </div>
  </div>
  <div class="scroll-ind"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
-<!-- STATS BAR -->
 <div class="stats-bar">
- <div class="stats-scroll" id="statsScroll">
-  <div class="stat-item"><span class="stat-num">211K+</span><span class="stat-label">Total Followers</span></div>
+ <div class="stats-scroll">
+  <div class="stat-item"><span class="stat-num">300M+</span><span class="stat-label">Views Generated in Under a Year</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
-  <div class="stat-item"><span class="stat-num">200M+</span><span class="stat-label">Views Generated</span></div>
+  <div class="stat-item"><span class="stat-num">211K+</span><span class="stat-label">Total Followers</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
   <div class="stat-item"><span class="stat-num">30+</span><span class="stat-label">Brand Partners</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
-  <div class="stat-item"><span class="stat-num">11.1M</span><span class="stat-label">OldRowLSU 30-Day Views</span></div>
+  <div class="stat-item"><span class="stat-num">11.1M</span><span class="stat-label">OldRowLSU Monthly Views</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
-  <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Months to Build Cash Stash</span></div>
+  <div class="stat-item"><span class="stat-num">300M+</span><span class="stat-label">Views Generated in Under a Year</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
-  <!-- duplicate for marquee -->
   <div class="stat-item"><span class="stat-num">211K+</span><span class="stat-label">Total Followers</span></div>
-  <div class="stat-item"><span class="stat-dot"></span></div>
-  <div class="stat-item"><span class="stat-num">200M+</span><span class="stat-label">Views Generated</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
   <div class="stat-item"><span class="stat-num">30+</span><span class="stat-label">Brand Partners</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
-  <div class="stat-item"><span class="stat-num">11.1M</span><span class="stat-label">OldRowLSU 30-Day Views</span></div>
-  <div class="stat-item"><span class="stat-dot"></span></div>
-  <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Months to Build Cash Stash</span></div>
+  <div class="stat-item"><span class="stat-num">11.1M</span><span class="stat-label">OldRowLSU Monthly Views</span></div>
   <div class="stat-item"><span class="stat-dot"></span></div>
  </div>
 </div>
 
-<!-- OUR NETWORK -->
+<section class="featured-section">
+ <div class="container">
+  <div class="section-header">
+   <div class="section-tag">Featured</div>
+   <h2>Who We Work With</h2>
+   <p class="section-sub">Top brands and athletes powering our NIL campaigns.</p>
+  </div>
+  <div class="featured-grid">
+   <a href="https://www.instagram.com/sophinekevorkian/" target="_blank" class="feat-card fade-up" style="text-decoration:none">
+    <div class="feat-icon" style="background:linear-gradient(135deg,#9333ea,#6d28d9)">SK</div>
+    <h4>Sophine Kevorkian</h4>
+    <div class="feat-sub">LSU Soccer · 16.1K IG · 12.8K TikTok</div>
+    <div class="feat-tag feat-tag-athlete">NIL Athlete</div>
+   </a>
+   <div class="feat-card fade-up">
+    <div class="feat-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">DD</div>
+    <h4>Dudley DeBosier</h4>
+    <div class="feat-sub">Personal Injury Law Firm</div>
+    <div class="feat-tag feat-tag-brand">Featured Brand</div>
+   </div>
+   <div class="feat-card fade-up">
+    <div class="feat-icon" style="background:linear-gradient(135deg,#f97316,#ea580c)">LA</div>
+    <h4>L'Auberge</h4>
+    <div class="feat-sub">Casino & Hotel Resort</div>
+    <div class="feat-tag feat-tag-brand">Featured Brand</div>
+   </div>
+   <div class="feat-card fade-up">
+    <div class="feat-icon" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">MH</div>
+    <h4>MyHy</h4>
+    <div class="feat-sub">Liquid Hydration · Founded by LSU National Championship QB Matt Flynn</div>
+    <div class="feat-tag feat-tag-brand">Featured Brand</div>
+   </div>
+   <div class="feat-card fade-up">
+    <div class="feat-icon" style="background:linear-gradient(135deg,#ec4899,#db2777)">ER</div>
+    <h4>Elifin Realty</h4>
+    <div class="feat-sub">Real Estate Across Louisiana</div>
+    <div class="feat-tag feat-tag-brand">Featured Brand</div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="network" id="network">
  <div class="container">
   <div class="section-header">
    <div class="section-tag">Our Network</div>
    <h2>The Accounts Behind<br>Garcia Social</h2>
-   <p class="section-sub">Every account we build, manage, and grow — all fueling the premier NIL network in Louisiana.</p>
+   <p class="section-sub">Every account we build, manage, and grow, fueling the premier NIL network in Louisiana.</p>
   </div>
   <div class="network-grid">
    <a href="https://www.instagram.com/cashstashbr/" target="_blank" class="network-card fade-up">
     <div class="nc-top">
      <div class="nc-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">💰</div>
      <div class="nc-info">
-      <h3>Cash Stash BR <span class="verified">✓</span></h3>
+      <h3>Cash Stash BR <span class="nc-verified">✓</span></h3>
       <div class="nc-handle">@cashstashbr</div>
      </div>
     </div>
     <div class="nc-stats">
      <div class="nc-stat"><div class="nc-stat-num">49.1K</div><div class="nc-stat-label">IG Followers</div></div>
-     <div class="nc-stat"><div class="nc-stat-num">23.6K</div><div class="nc-stat-label">TikTok</div></div>
-     <div class="nc-stat"><div class="nc-stat-num">1.1M</div><div class="nc-stat-label">30-Day Views</div></div>
+     <div class="nc-stat"><div class="nc-stat-num">23.6K</div><div class="nc-stat-label">TikTok Followers</div></div>
     </div>
-    <div class="nc-desc">Baton Rouge's viral cash scavenger hunt. 209 posts, 48K TikTok likes. Built from zero in 5 months.</div>
+    <div class="nc-desc">Baton Rouge's viral cash scavenger hunt. Built from zero in 5 months. 1.1M views in the last 30 days.</div>
     <div class="nc-role role-owned">Owned & Operated</div>
-    <div class="nc-link">View on Instagram →</div>
    </a>
    <a href="https://www.instagram.com/nolacashstash/" target="_blank" class="network-card fade-up">
     <div class="nc-top">
-     <div class="nc-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">⚜️</div>
+     <div class="nc-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">💰</div>
      <div class="nc-info">
-      <h3>Nola Cash Stash <span class="verified">✓</span></h3>
+      <h3>Nola Cash Stash <span class="nc-verified">✓</span></h3>
       <div class="nc-handle">@nolacashstash</div>
      </div>
     </div>
     <div class="nc-stats">
      <div class="nc-stat"><div class="nc-stat-num">26.7K</div><div class="nc-stat-label">IG Followers</div></div>
-     <div class="nc-stat"><div class="nc-stat-num">4,904</div><div class="nc-stat-label">TikTok</div></div>
-     <div class="nc-stat"><div class="nc-stat-num">6.9K</div><div class="nc-stat-label">TT Likes</div></div>
+     <div class="nc-stat"><div class="nc-stat-num">4,904</div><div class="nc-stat-label">TikTok Followers</div></div>
     </div>
-    <div class="nc-desc">Cash Stash expands to New Orleans. 57 posts. Partnerships: Dylan@GarciaSocial.com</div>
+    <div class="nc-desc">Cash Stash expands to New Orleans. Built from zero in 3 months. 1M views in the last 30 days.</div>
     <div class="nc-role role-owned">Owned & Operated</div>
-    <div class="nc-link">View on Instagram →</div>
    </a>
    <a href="https://www.instagram.com/oldrowlsu/" target="_blank" class="network-card fade-up">
     <div class="nc-top">
      <div class="nc-avatar" style="background:linear-gradient(135deg,#6d28d9,#4c1d95)">🐯</div>
      <div class="nc-info">
-      <h3>Old Row LSU <span class="verified">✓</span></h3>
+      <h3>Old Row LSU <span class="nc-verified">✓</span></h3>
       <div class="nc-handle">@oldrowlsu</div>
      </div>
     </div>
     <div class="nc-stats">
      <div class="nc-stat"><div class="nc-stat-num">86.6K</div><div class="nc-stat-label">IG Followers</div></div>
-     <div class="nc-stat"><div class="nc-stat-num">1,191</div><div class="nc-stat-label">Posts</div></div>
      <div class="nc-stat"><div class="nc-stat-num">11.1M</div><div class="nc-stat-label">30-Day Views</div></div>
     </div>
-    <div class="nc-desc">The Old Row of Louisiana State University. Road to 100K. Grew 15K+ followers with deep athlete & staff connections.</div>
-    <div class="nc-role role-managed">Managed / Consultant</div>
-    <div class="nc-link">View on Instagram →</div>
+    <div class="nc-desc">The Old Row of LSU. Grew 15K followers and 200M+ views in one year.</div>
+    <div class="nc-role role-managed">Manager</div>
    </a>
    <a href="https://www.instagram.com/garciasocialstrategy/" target="_blank" class="network-card fade-up">
     <div class="nc-top">
@@ -431,67 +385,63 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
     </div>
     <div class="nc-stats">
      <div class="nc-stat"><div class="nc-stat-num">692</div><div class="nc-stat-label">IG Followers</div></div>
-     <div class="nc-stat"><div class="nc-stat-num">18</div><div class="nc-stat-label">Posts</div></div>
      <div class="nc-stat"><div class="nc-stat-num">35.5K</div><div class="nc-stat-label">30-Day Views</div></div>
     </div>
-    <div class="nc-desc">Helping brands & creators win on social media. The agency hub connecting everything together.</div>
+    <div class="nc-desc">The agency hub. Helping brands & creators win on social media.</div>
     <div class="nc-role role-founder">Headquarters</div>
-    <div class="nc-link">View on Instagram →</div>
    </a>
   </div>
  </div>
 </section>
 
-<!-- SERVICES -->
 <section class="services" id="services">
  <div class="container">
   <div class="section-header">
    <div class="section-tag">What We Do</div>
    <h2>Full-Service NIL Strategy</h2>
-   <p class="section-sub">From matchmaking to content to campaign management — we handle everything.</p>
+   <p class="section-sub">From matchmaking to content to campaign management, we handle everything.</p>
   </div>
   <div class="services-grid">
    <div class="service-card fade-up">
     <div class="service-num">01</div>
     <h3>Brand × Athlete Matching</h3>
-    <p>We pair brands with the right athletes based on audience, sport, personality, and campaign goals for authentic partnerships.</p>
+    <p>We pair brands with the right athletes based on audience, sport, personality, and campaign goals.</p>
    </div>
    <div class="service-card fade-up">
     <div class="service-num">02</div>
     <h3>Content & Campaigns</h3>
-    <p>Scroll-stopping social content created by athletes your audience already follows. Real faces, real reach, real results.</p>
+    <p>Scroll-stopping social content created by athletes your audience already follows.</p>
    </div>
    <div class="service-card fade-up">
     <div class="service-num">03</div>
     <h3>Campaign Management</h3>
-    <p>End-to-end execution — negotiation, compliance, posting schedules, analytics, and reporting all handled.</p>
+    <p>End-to-end execution: negotiation, compliance, posting schedules, analytics, and reporting.</p>
    </div>
    <div class="service-card fade-up">
     <div class="service-num">04</div>
-    <h3>Social Growth Strategy</h3>
-    <p>Cash Stash hit 75K+ followers in 5 months. OldRowLSU gets 11.1M views per month. We know what works.</p>
+    <h3>Social Growth</h3>
+    <p>Cash Stash hit 75K+ followers in 5 months. OldRowLSU gets 11.1M views monthly. We know what works.</p>
    </div>
    <div class="service-card fade-up">
     <div class="service-num">05</div>
     <h3>Athlete Relations</h3>
-    <p>Deep connections with college athletes and staff at LSU and beyond, built through years of content and community.</p>
+    <p>Deep connections with college athletes and staff at LSU and beyond.</p>
    </div>
    <div class="service-card fade-up">
     <div class="service-num">06</div>
     <h3>Local Market Expertise</h3>
-    <p>30+ Louisiana business partnerships. We understand community-driven marketing and regional audience dynamics.</p>
+    <p>30+ Louisiana business partnerships. We understand community-driven marketing.</p>
    </div>
   </div>
  </div>
 </section>
 
-<!-- ROSTER -->
 <section class="roster" id="roster">
  <div class="container">
   <div class="section-header">
    <div class="section-tag">The Roster</div>
    <h2>Athletes & Brands</h2>
-   <p class="section-sub">The people and companies powering Garcia Social NIL campaigns.</p>
+   <p class="section-sub">The people and companies powering Garcia Social campaigns.</p>
   </div>
   <div class="roster-tabs">
    <button class="roster-tab active" onclick="filterRoster('all',this)">All</button>
@@ -499,19 +449,14 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
    <button class="roster-tab" onclick="filterRoster('brand',this)">Brands</button>
   </div>
   <div class="roster-grid" id="rosterGrid">
-   <!-- SOPHINE - FEATURED -->
    <div class="roster-card fade-up" data-type="athlete">
     <div class="rc-top">
      <div class="rc-avatar" style="background:linear-gradient(135deg,#9333ea,#6d28d9)">SK</div>
-     <div class="rc-info">
-      <h4>Sophine Kevorkian</h4>
-      <p>LSU Soccer · GK · La Jolla, CA</p>
-     </div>
+     <div class="rc-info"><h4>Sophine Kevorkian</h4><p>LSU Soccer · GK · La Jolla, CA</p></div>
     </div>
     <div class="rc-stats-row">
      <div class="rc-mini-stat"><strong>16.1K</strong> IG</div>
      <div class="rc-mini-stat"><strong>12.8K</strong> TikTok</div>
-     <div class="rc-mini-stat"><strong>469K</strong> Likes</div>
     </div>
     <div class="rc-tags">
      <span class="rc-tag tag-athlete">NIL Athlete</span>
@@ -519,36 +464,6 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
     </div>
     <a href="https://www.instagram.com/sophinekevorkian/" target="_blank" class="rc-link">View Profile →</a>
    </div>
-   <!-- BRANDS -->
-   <div class="roster-card fade-up" data-type="brand">
-    <div class="rc-top">
-     <div class="rc-avatar" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">DD</div>
-     <div class="rc-info"><h4>Dudley DeBosier</h4><p>Legal Services</p></div>
-    </div>
-    <div class="rc-tags"><span class="rc-tag tag-brand">Brand Partner</span></div>
-   </div>
-   <div class="roster-card fade-up" data-type="brand">
-    <div class="rc-top">
-     <div class="rc-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">LA</div>
-     <div class="rc-info"><h4>L'Auberge</h4><p>Casino & Hotel</p></div>
-    </div>
-    <div class="rc-tags"><span class="rc-tag tag-brand">Brand Partner</span></div>
-   </div>
-   <div class="roster-card fade-up" data-type="brand">
-    <div class="rc-top">
-     <div class="rc-avatar" style="background:linear-gradient(135deg,#ec4899,#db2777)">ER</div>
-     <div class="rc-info"><h4>Elifin Realty</h4><p>Real Estate</p></div>
-    </div>
-    <div class="rc-tags"><span class="rc-tag tag-brand">Brand Partner</span></div>
-   </div>
-   <div class="roster-card fade-up" data-type="brand">
-    <div class="rc-top">
-     <div class="rc-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">+27</div>
-     <div class="rc-info"><h4>27+ More Brands</h4><p>Across Industries</p></div>
-    </div>
-    <div class="rc-tags"><span class="rc-tag tag-brand">Brand Partners</span></div>
-   </div>
-   <!-- Athlete slots -->
    <div class="roster-card fade-up" data-type="athlete" style="border-style:dashed;opacity:.5">
     <div class="rc-top">
      <div class="rc-avatar" style="background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.15)">?</div>
@@ -556,44 +471,93 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
     </div>
     <div class="rc-tags"><span class="rc-tag tag-athlete">Open Spot</span></div>
    </div>
+   <div class="roster-card fade-up" data-type="brand" style="grid-column:1/-1">
+    <div style="margin-bottom:6px"><span style="font-weight:800;font-size:1rem">30+ Brand Partners</span> <span style="opacity:.3;font-size:.82rem">Local & National</span></div>
+    <div class="brand-grid">
+     <div class="brand-chip featured">Dudley DeBosier<span class="tooltip"><span class="tooltip-cat">Legal</span>Personal Injury Law Firm</span></div>
+     <div class="brand-chip featured">L'Auberge<span class="tooltip"><span class="tooltip-cat">Hospitality</span>Casino & Hotel Resort</span></div>
+     <div class="brand-chip featured">Elifin Realty<span class="tooltip"><span class="tooltip-cat">Real Estate</span>Real Estate Across Louisiana</span></div>
+     <div class="brand-chip featured">MyHy<span class="tooltip"><span class="tooltip-cat">Beverage</span>Liquid Hydration · Founded by LSU National Championship QB Matt Flynn</span></div>
+     <div class="brand-chip">Phil's Oyster Bar<span class="tooltip"><span class="tooltip-cat">Restaurant</span>Seafood & Oyster Bar</span></div>
+     <div class="brand-chip">DFS Wealth<span class="tooltip"><span class="tooltip-cat">Finance</span>Wealth Management</span></div>
+     <div class="brand-chip national">Solepack<span class="tooltip"><span class="tooltip-cat">National Brand</span>Sneaker Accessories</span></div>
+     <div class="brand-chip">SeekAR<span class="tooltip"><span class="tooltip-cat">Tech</span>VR / AR App</span></div>
+     <div class="brand-chip">Tap 65<span class="tooltip"><span class="tooltip-cat">Nightlife</span>Bar & Lounge</span></div>
+     <div class="brand-chip">Toussaint Customs<span class="tooltip"><span class="tooltip-cat">Automotive</span>Custom Auto Work</span></div>
+     <div class="brand-chip">Somewhere Bar<span class="tooltip"><span class="tooltip-cat">Nightlife</span>Bar & Entertainment</span></div>
+     <div class="brand-chip">Spade's Smoke Shop<span class="tooltip"><span class="tooltip-cat">Retail</span>Smoke & Vape Shop</span></div>
+     <div class="brand-chip">Geaux Pro Gutters<span class="tooltip"><span class="tooltip-cat">Home Services</span>Gutter Installation</span></div>
+     <div class="brand-chip">Too Famous Studios<span class="tooltip"><span class="tooltip-cat">Creative</span>Marketing Studio</span></div>
+     <div class="brand-chip">Frankie's Dawg House<span class="tooltip"><span class="tooltip-cat">Restaurant</span>Hot Dogs & More</span></div>
+     <div class="brand-chip">Bayou Blast<span class="tooltip"><span class="tooltip-cat">Food & Bev</span>Louisiana Flavors</span></div>
+     <div class="brand-chip">Cheesecake Lab<span class="tooltip"><span class="tooltip-cat">Dessert</span>Specialty Cheesecakes</span></div>
+     <div class="brand-chip">Tiger Sources<span class="tooltip"><span class="tooltip-cat">Media</span>LSU Content Account</span></div>
+     <div class="brand-chip">Landscape King<span class="tooltip"><span class="tooltip-cat">Home Services</span>Landscaping & Lawn Care</span></div>
+     <div class="brand-chip">Overpass Merchant<span class="tooltip"><span class="tooltip-cat">Restaurant</span>Restaurant & Dining</span></div>
+     <div class="brand-chip">Chowyum<span class="tooltip"><span class="tooltip-cat">Food</span>Food Delivery / Restaurant</span></div>
+     <div class="brand-chip">Gail's Fine Icecream<span class="tooltip"><span class="tooltip-cat">Dessert</span>Ice Cream Shop</span></div>
+     <div class="brand-chip">Curbside Burger<span class="tooltip"><span class="tooltip-cat">Restaurant</span>Burgers & American</span></div>
+     <div class="brand-chip">Daiquiris Supreme<span class="tooltip"><span class="tooltip-cat">Beverage</span>Daiquiri Bar</span></div>
+     <div class="brand-chip">Captain Hook Wings & Shrimp<span class="tooltip"><span class="tooltip-cat">Restaurant</span>Wings & Seafood</span></div>
+     <div class="brand-chip">Blue Iguana Taco Bar<span class="tooltip"><span class="tooltip-cat">Restaurant</span>Tacos & Cantina</span></div>
+     <div class="brand-chip">Mike's Jeweler<span class="tooltip"><span class="tooltip-cat">Retail</span>Jewelry Store</span></div>
+     <div class="brand-chip">Iconic Sportswear<span class="tooltip"><span class="tooltip-cat">Apparel</span>Athletic Sportswear</span></div>
+     <div class="brand-chip">Fred's Bar<span class="tooltip"><span class="tooltip-cat">Nightlife</span>Bar & Drinks</span></div>
+     <div class="brand-chip">Lit Vape<span class="tooltip"><span class="tooltip-cat">Retail</span>Vape Shop</span></div>
+     <div class="brand-chip">The Revelry<span class="tooltip"><span class="tooltip-cat">Nightlife</span>Bar & Entertainment Venue</span></div>
+    </div>
+   </div>
   </div>
  </div>
 </section>
 
-<!-- HOW IT WORKS -->
 <section class="how" id="how">
  <div class="container">
   <div class="section-header" style="text-align:center">
    <div class="section-tag">How It Works</div>
    <h2>Simple for Everyone</h2>
-   <p class="section-sub" style="margin:0 auto">Whether you're a brand or an athlete — we make it seamless.</p>
+   <p class="section-sub" style="margin:0 auto">Whether you're a brand or an athlete, we make it seamless.</p>
   </div>
   <div class="how-grid">
    <div class="how-step fade-up">
     <div class="how-num">01</div>
     <h3>Tell Us Your Goals</h3>
-    <p>Brands share campaign objectives. Athletes share their sport, audience, and interests.</p>
+    <p>Brands share campaign objectives. Athletes share their sport and audience.</p>
    </div>
    <div class="how-step fade-up">
     <div class="how-num">02</div>
     <h3>We Make the Match</h3>
-    <p>Our team pairs the right athletes with the right brands based on audience alignment.</p>
+    <p>Our team pairs the right athletes with the right brands.</p>
    </div>
    <div class="how-step fade-up">
     <div class="how-num">03</div>
     <h3>Create & Launch</h3>
-    <p>We produce content, manage the campaign, handle compliance, and keep everything on track.</p>
+    <p>We produce content, manage the campaign, and handle compliance.</p>
    </div>
    <div class="how-step fade-up">
     <div class="how-num">04</div>
     <h3>Deliver Results</h3>
-    <p>Brands get views and customers. Athletes get paid. Full analytics and reporting included.</p>
+    <p>Brands get customers. Athletes get paid. Full analytics included.</p>
    </div>
   </div>
  </div>
 </section>
 
-<!-- FOUNDER -->
+<!-- SECTION 1: CTA first -->
+<section class="cta" id="contact">
+ <div class="cta-box">
+  <div class="section-tag">Let's Work</div>
+  <h2>Ready to Win?</h2>
+  <p>Whether you're a brand looking for athlete-powered campaigns or an athlete ready to monetize, we're here.</p>
+  <div class="cta-btns">
+   <button class="btn btn-brand" onclick="window.open('mailto:Dylan@GarciaSocial.com?subject=Brand Partnership Inquiry')">Brands: Get Athletes →</button>
+   <button class="btn btn-athlete" onclick="window.open('mailto:Dylan@GarciaSocial.com?subject=Athlete NIL Inquiry')">Athletes: Get Paid →</button>
+  </div>
+  <div class="cta-sub">Or email directly: Dylan@GarciaSocial.com</div>
+ </div>
+</section>
+
+<!-- SECTION 2: Founder second -->
 <section class="founder">
  <div class="container">
   <div class="section-header">
@@ -601,11 +565,11 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
    <h2>Meet Dylan Garcia</h2>
   </div>
   <div class="founder-card fade-up">
-   <div class="founder-avatar">DG</div>
+   <div class="founder-avatar" style="margin-bottom:20px">DG</div>
    <div class="founder-info">
     <h3>Dylan Garcia</h3>
-    <div class="founder-title">Founder, Garcia Social Strategy · LSU '27</div>
-    <p>Creator of Cash Stash (75K+ followers across 2 cities in 5 months). Consultant for OldRowLSU (86.6K followers, 11.1M monthly views). Built a network of 30+ brand partnerships and deep connections with LSU athletes and staff — now channeling it all into the premier NIL agency.</p>
+    <div class="founder-title">Founder, Garcia Social Strategy · LSU '26<br>B.S. Marketing · Minor in Digital Marketing</div>
+    <p>Creator of Cash Stash (100K+ followers across Houston, Dallas, and Louisiana). Manager of OldRowLSU (86.6K followers, 11.1M monthly views). Built 30+ brand partnerships and deep connections with LSU athletes, now channeling it all into the premier NIL agency.</p>
     <div class="founder-links">
      <a href="https://www.instagram.com/dylangarcai/" target="_blank" class="founder-link">📸 @dylangarcai</a>
      <a href="mailto:Dylan@GarciaSocial.com" class="founder-link">📧 Dylan@GarciaSocial.com</a>
@@ -615,27 +579,10 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
  </div>
 </section>
 
-<!-- CTA -->
-<section class="cta" id="contact">
- <div class="cta-box">
-  <div class="section-tag">Let's Work</div>
-  <h2>Ready to Win?</h2>
-  <p>Whether you're a brand looking for athlete-powered campaigns or an athlete ready to monetize — we're here.</p>
-  <div class="cta-btns">
-   <button class="btn btn-brand" onclick="window.open('mailto:Dylan@GarciaSocial.com?subject=Brand Partnership Inquiry')">Brands: Get Athletes <span class="btn-arrow">→</span></button>
-   <button class="btn btn-athlete" onclick="window.open('mailto:Dylan@GarciaSocial.com?subject=Athlete NIL Inquiry')">Athletes: Get Paid <span class="btn-arrow">→</span></button>
-  </div>
-  <div class="cta-sub">Or email directly: Dylan@GarciaSocial.com</div>
- </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
  <div class="footer-inner">
-  <div class="footer-left">
-   <div class="logo"><div class="logo-mark">GS</div>Garcia<span>Social</span></div>
-   <p>© 2026 Garcia Social Strategy. All Rights Reserved.</p>
-  </div>
+  <div class="footer-logo">Garcia<span>Social</span></div>
+  <div class="footer-copy">© 2026 Garcia Social Strategy. All Rights Reserved.</div>
   <div class="footer-links">
    <a href="#network">Network</a>
    <a href="#services">Services</a>
@@ -647,7 +594,6 @@ footer{padding:60px 40px 40px;border-top:1px solid var(--border);position:relati
 </footer>
 
 <script>
-// Roster filter
 function filterRoster(type,el){
  document.querySelectorAll('.roster-tab').forEach(t=>t.classList.remove('active'));
  el.classList.add('active');
@@ -655,28 +601,16 @@ function filterRoster(type,el){
   c.style.display=(type==='all'||c.dataset.type===type)?'':'none';
  });
 }
-
-// Fade-in on scroll
 const obs=new IntersectionObserver(entries=>{
  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
-},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
-
-// Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
  a.addEventListener('click',e=>{
   e.preventDefault();
   const t=document.querySelector(a.getAttribute('href'));
   if(t)t.scrollIntoView({behavior:'smooth'});
  });
-});
-
-// Nav shrink on scroll
-let lastY=0;
-window.addEventListener('scroll',()=>{
- const n=document.querySelector('nav');
- if(window.scrollY>100)n.style.background='rgba(5,5,8,0.9)';
- else n.style.background='rgba(5,5,8,0.7)';
 });
 </script>
 </body>
